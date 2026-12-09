@@ -1,0 +1,33 @@
+﻿# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+*.auto.tfvars
+secrets.tfvars
+.terraform.tfstate.lock.info
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+*-sa-key.json
+gha-creds-*.json
+
+# Node / Python
+node_modules/
+dist/
+build/
+__pycache__/
+.venv/
+*.zip
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
