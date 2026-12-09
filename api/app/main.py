@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .auth import User, get_current_user
 from .config import settings
-
+from .routes import router
 app = FastAPI(title="NotKutusu API", version="0.1.0")
 
 app.add_middleware(
@@ -21,4 +21,6 @@ def health() -> dict:
 
 @app.get("/me")
 def me(user: User = Depends(get_current_user)) -> User:
-    return user
+    return user 
+
+app.include_router(router)

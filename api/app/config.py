@@ -7,6 +7,7 @@ load_dotenv()  # lokal geliştirmede .env'yi okur; Cloud Run'da env zaten verili
 class Settings:
     tenant_id: str = os.environ["ENTRA_TENANT_ID"]
     api_client_id: str = os.environ["ENTRA_API_CLIENT_ID"]
+    gcp_project: str = os.environ["GOOGLE_CLOUD_PROJECT"]
     required_scope: str = "access_as_user"
     allowed_origins: list[str] = [
         o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "").split(",") if o.strip()
