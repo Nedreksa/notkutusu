@@ -109,3 +109,10 @@ resource "azuread_service_principal_delegated_permission_grant" "web_to_graph" {
   resource_service_principal_object_id = data.azuread_service_principal.graph.object_id
   claim_values                         = ["openid", "profile", "User.Read"]
 }
+
+# Geliştirme: Azure CLI'ın API için token alabilmesi
+resource "azuread_application_pre_authorized" "azure_cli_dev" {
+  application_id       = azuread_application.api.id
+  authorized_client_id = "04b07795-8ddb-461a-bbee-02f9e1bf7b46" # Microsoft Azure CLI
+  permission_ids       = [random_uuid.scope_id.result]
+}

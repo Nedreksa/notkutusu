@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public Entra IDs (tenant/client IDs are identifiers, not secrets)"
+regexTarget = "line"
+regexes = ['''ENTRA_[A-Z_]*_ID=[0-9a-fA-F-]{36}''']
