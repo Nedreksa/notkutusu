@@ -285,6 +285,4 @@ _Add screenshots after the recording:_
 
 | Member | Contribution |
 |---|---|
-| _Name_ | _e.g. Terraform (both clouds), OIDC/WIF, CI/CD_ |
-| _Name_ | _e.g. API (FastAPI, Entra validation, Firestore), Lambda_ |
-| _Name_ | _e.g. Front end (React, MSAL, GA4), README, video_ |
+| Harun Askerden | All Tasks |
