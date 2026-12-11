@@ -9,10 +9,18 @@ terraform {
       source  = "hashicorp/random"
       version = "~> 3.7"
     }
+google-beta = {
+      source  = "hashicorp/google-beta"
+      version = "~> 7.0"
+    }
   }
 }
 
 provider "google" {
+  project = var.project_id
+  region  = var.region
+}
+provider "google-beta" {
   project = var.project_id
   region  = var.region
 }
@@ -24,6 +32,8 @@ locals {
     "run.googleapis.com",
     "artifactregistry.googleapis.com",
     "secretmanager.googleapis.com",
+    "firebase.googleapis.com",
+    "firebasehosting.googleapis.com",
   ]
 }
 
@@ -192,4 +202,18 @@ resource "google_secret_manager_secret_iam_member" "api_callback_hmac" {
   secret_id = google_secret_manager_secret.callback_hmac.id
   role      = "roles/secretmanager.secretAccessor"
   member    = "serviceAccount:${google_service_account.api.email}"
+}
+
+# ---------- Firebase Hosting (front end) ----------
+resource "google_firebase_project" "default" {
+  provider   = google-beta
+  project    = var.project_id
+  depends_on = [google_project_service.apis]
+}
+
+resource "google_firebase_hosting_site" "web" {
+  provider   = google-beta
+  project    = var.project_id
+  site_id    = var.project_id
+  depends_on = [google_firebase_project.default]
 }
