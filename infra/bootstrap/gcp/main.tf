@@ -105,14 +105,14 @@ resource "google_service_account" "gh_deploy" {
 resource "google_service_account_iam_member" "gh_plan_wif" {
   service_account_id = google_service_account.gh_plan.name
   role               = "roles/iam.workloadIdentityUser"
-  member             = "${local.pool_principal}/repo:${var.github_repo}:pull_request"
+  member             = "${local.pool_principal}/${var.github_sub_prefix}:pull_request"
 }
 
 # Sadece main branch gh-deploy'u kullanabilir
 resource "google_service_account_iam_member" "gh_deploy_wif" {
   service_account_id = google_service_account.gh_deploy.name
   role               = "roles/iam.workloadIdentityUser"
-  member             = "${local.pool_principal}/repo:${var.github_repo}:ref:refs/heads/main"
+  member             = "${local.pool_principal}/${var.github_sub_prefix}:ref:refs/heads/main"
 }
 
 # gh-plan: okuma + state dosyası/kilidi
