@@ -5,11 +5,11 @@ terraform {
       source  = "hashicorp/google"
       version = "~> 7.0"
     }
-     random = {
+    random = {
       source  = "hashicorp/random"
       version = "~> 3.7"
     }
-google-beta = {
+    google-beta = {
       source  = "hashicorp/google-beta"
       version = "~> 7.0"
     }
@@ -142,7 +142,7 @@ resource "google_cloud_run_v2_service" "api" {
         name  = "ALLOWED_ORIGINS"
         value = var.allowed_origins
       }
-            env {
+      env {
         name  = "AWS_REGION"
         value = var.aws_region
       }
@@ -171,7 +171,7 @@ resource "google_cloud_run_v2_service" "api" {
     google_project_iam_member.api_firestore,
     google_secret_manager_secret_iam_member.api_callback_hmac,
   ]
-  
+
 }
 
 # ---------- Callback HMAC secret (shared with AWS Lambda) ----------

@@ -158,6 +158,19 @@ resource "aws_iam_role_policy" "gh_plan_state" {
   policy = data.aws_iam_policy_document.state_access.json
 }
 
+data "aws_iam_policy_document" "plan_secrets_read" {
+  statement {
+    actions   = ["secretsmanager:GetSecretValue", "secretsmanager:DescribeSecret"]
+    resources = ["arn:aws:secretsmanager:${var.region}:${data.aws_caller_identity.current.account_id}:secret:notkutusu/*"]
+  }
+}
+
+resource "aws_iam_role_policy" "gh_plan_secrets" {
+  name   = "secrets-read"
+  role   = aws_iam_role.gh_plan.id
+  policy = data.aws_iam_policy_document.plan_secrets_read.json
+}
+
 # main'e merge'de terraform apply + deploy
 resource "aws_iam_role" "gh_deploy" {
   name               = "notkutusu-gh-deploy"
