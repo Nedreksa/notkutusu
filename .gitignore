@@ -31,3 +31,6 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+# Firebase deploy cache
+.firebase/
