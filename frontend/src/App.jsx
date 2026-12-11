@@ -11,7 +11,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="topbar">
-        <h1>📦 NotKutusu</h1>
+        <h1>📦 Note Box</h1>
         <AuthenticatedTemplate>
           <div className="user">
             <span>{account?.name}</span>
