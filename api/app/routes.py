@@ -1,5 +1,5 @@
 from datetime import datetime, timezone
-
+from . import aws
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from google.cloud.firestore_v1.base_query import FieldFilter
 
@@ -39,8 +39,24 @@ def delete_course(course_id: str, user: User = Depends(get_current_user)):
     ref = user_col(user.oid, "courses").document(course_id)
     if not ref.get().exists:
         raise _not_found("Course")
-    ref.delete()
 
+    by_course = FieldFilter("course_id", "==", course_id)
+
+    # Plans of this course
+    for plan in user_col(user.oid, "plans").where(filter=by_course).stream():
+        plan.reference.delete()
+
+    # Files of this course: S3 objects first, then the Firestore records
+    files = list(user_col(user.oid, "files").where(filter=by_course).stream())
+    keys: list[str] = []
+    for f in files:
+        data = f.to_dict()
+        keys += [data.get("s3_key"), data.get("thumb_key")]
+    aws.delete_objects(keys)
+    for f in files:
+        f.reference.delete()
+
+    ref.delete()
 
 # ---------------- Plans ----------------
 @router.get("/plans", response_model=list[Plan])
