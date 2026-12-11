@@ -27,3 +27,13 @@ variable "allowed_origins" {
   type    = string
   default = "http://localhost:5173,https://notkutusu.web.app,https://notkutusu.firebaseapp.com"
 }
+
+variable "aws_account_id" {
+  type    = string
+  default = "046532213607"
+}
+
+variable "aws_region" {
+  type    = string
+  default = "eu-north-1"
+}

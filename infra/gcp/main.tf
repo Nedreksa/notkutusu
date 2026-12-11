@@ -5,6 +5,10 @@ terraform {
       source  = "hashicorp/google"
       version = "~> 7.0"
     }
+     random = {
+      source  = "hashicorp/random"
+      version = "~> 3.7"
+    }
   }
 }
 
@@ -128,11 +132,64 @@ resource "google_cloud_run_v2_service" "api" {
         name  = "ALLOWED_ORIGINS"
         value = var.allowed_origins
       }
+            env {
+        name  = "AWS_REGION"
+        value = var.aws_region
+      }
+      env {
+        name  = "UPLOADS_BUCKET"
+        value = "notkutusu-uploads-${var.aws_account_id}"
+      }
+      env {
+        name  = "AWS_ROLE_ARN"
+        value = "arn:aws:iam::${var.aws_account_id}:role/notkutusu-gcp-api"
+      }
+      env {
+        name = "CALLBACK_HMAC"
+        value_source {
+          secret_key_ref {
+            secret  = google_secret_manager_secret.callback_hmac.secret_id
+            version = "latest"
+          }
+        }
+      }
     }
   }
 
   depends_on = [
     google_project_service.apis,
     google_project_iam_member.api_firestore,
+    google_secret_manager_secret_iam_member.api_callback_hmac,
   ]
+  
+}
+
+# ---------- Callback HMAC secret (shared with AWS Lambda) ----------
+# Generated ephemerally and written with a write-only attribute:
+# the secret value is never stored in Terraform state.
+ephemeral "random_password" "callback_hmac" {
+  length  = 48
+  special = false
+}
+
+resource "google_secret_manager_secret" "callback_hmac" {
+  secret_id = "callback-hmac"
+
+  replication {
+    auto {}
+  }
+
+  depends_on = [google_project_service.apis]
+}
+
+resource "google_secret_manager_secret_version" "callback_hmac" {
+  secret                 = google_secret_manager_secret.callback_hmac.id
+  secret_data_wo         = ephemeral.random_password.callback_hmac.result
+  secret_data_wo_version = 1 # bump to rotate the secret
+}
+
+resource "google_secret_manager_secret_iam_member" "api_callback_hmac" {
+  secret_id = google_secret_manager_secret.callback_hmac.id
+  role      = "roles/secretmanager.secretAccessor"
+  member    = "serviceAccount:${google_service_account.api.email}"
 }

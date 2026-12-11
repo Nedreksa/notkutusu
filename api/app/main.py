@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from .auth import User, get_current_user
 from .config import settings
 from .routes import router
+from .files import router as files_router
 app = FastAPI(title="NotKutusu API", version="0.1.0")
 
 app.add_middleware(
