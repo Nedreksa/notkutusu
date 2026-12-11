@@ -19,7 +19,7 @@ provider "azuread" {
 data "azuread_client_config" "current" {}
 
 locals {
-  graph_app_id  = "00000003-0000-0000-c000-000000000000" # Microsoft Graph
+  graph_app_id   = "00000003-0000-0000-c000-000000000000" # Microsoft Graph
   graph_userread = "e1fe6dd8-ba31-4d61-89e7-88639da4683d" # User.Read
 }
 

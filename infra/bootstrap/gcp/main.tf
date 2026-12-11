@@ -120,6 +120,7 @@ resource "google_project_iam_member" "gh_plan_roles" {
   for_each = toset([
     "roles/viewer",
     "roles/iam.securityReviewer",
+    "roles/secretmanager.secretAccessor",
   ])
   project = var.project_id
   role    = each.value
