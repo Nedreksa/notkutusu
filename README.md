@@ -4,9 +4,9 @@ Note Box is a small web app where students sign in with Microsoft Entra ID, crea
 
 The app is deliberately small. The focus of the project is the **cloud architecture**: it runs on **Google Cloud** and **AWS**, with the two providers talking to each other in **both directions**, everything is created with **Terraform** and deployed by **GitHub Actions** through **OIDC** (no cloud keys anywhere).
 
-- **Live app:** https://notkutusu.web.app
+- **Live app:** https://notkutusu.web.app #Dont live after destroyed terraform.
 - Cloud resource names use the project ID `notkutusu` (the original working name of the app).
-- **Demo video:** _add link here (YouTube unlisted / Drive / OneDrive)_
+- **Demo video:** https://youtu.be/Jbs6WtaRXSk
 
 ---
 
