@@ -24,7 +24,7 @@ export default function App() {
 
       <UnauthenticatedTemplate>
         <section className="hero">
-          <h2>Your course notes and study plans in one place.</h2>
+          <h2>Your course notes and study plans in one box.</h2>
           <p>Sign in with your Microsoft account to continue.</p>
           <button onClick={() => instance.loginRedirect(loginRequest)}>Sign in with Microsoft</button>
         </section>

@@ -6,7 +6,7 @@ from .config import settings
 from .files import router as files_router
 from .routes import router
 
-app = FastAPI(title="Note Box API", version="0.2.0")
+app = FastAPI(title="Note Box API", version="0.3.0")
 
 app.add_middleware(
     CORSMiddleware,
