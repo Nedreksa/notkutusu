@@ -91,7 +91,7 @@ function Dashboard() {
   return (
     <main className="layout">
       <aside className="sidebar">
-        <h2>Courses</h2>
+        <h2>My courses</h2>
         <ul className="course-list">
           {courses.map((c) => (
             <li key={c.id}>
