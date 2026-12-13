@@ -243,16 +243,17 @@ Everything else — on both clouds — is created and changed only through Terra
 | **Total** | **< USD 1 / month** |
 
 Cost controls: budget alerts on both clouds, only scale-to-zero services, no NAT gateways / VMs / clusters, log retention of 7 days for the Lambda, image cleanup policy, `terraform destroy` after the recording.
-
 ### Actual cost
 
-_Add screenshots after the recording:_
+Actual cost on 12 December 2026, after building, testing and recording the demo:
 
-- AWS — Billing and Cost Management → Bills / Cost Explorer: `docs/cost-aws.png`
-- GCP — Billing → Reports (project `notkutusu`): `docs/cost-gcp.png`
+**AWS** — Billing and Cost Management (month to date):
 
-<!-- ![AWS cost](docs/cost-aws.png) -->
-<!-- ![GCP cost](docs/cost-gcp.png) -->
+![AWS cost](docs/cost-aws.png)
+
+**Google Cloud** — Billing overview (month to date):
+
+![GCP cost](docs/cost-gcp.png)
 
 ---
 
